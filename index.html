@@ -1,0 +1,147 @@
+<!-- =========================
+ARCHIVO 1: index.html
+“Te he hackeado” (falso y educativo)
+Sube este archivo tal cual a Netlify Drop
+========================= -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Conectando...</title>
+
+<style>
+    body{
+        background:#000;
+        color:#00ff66;
+        font-family: Consolas, monospace;
+        margin:0;
+        padding:20px;
+    }
+
+    h1{
+        color:#00ff66;
+        text-align:center;
+        margin-top:40px;
+        font-size:3rem;
+    }
+
+    .terminal{
+        max-width:900px;
+        margin:auto;
+        margin-top:40px;
+        background:#050505;
+        border:2px solid #00ff66;
+        padding:20px;
+        border-radius:10px;
+        box-shadow:0 0 20px #00ff66;
+    }
+
+    .line{
+        margin:10px 0;
+        opacity:0;
+        animation:appear 0.5s forwards;
+    }
+
+    @keyframes appear{
+        to{
+            opacity:1;
+        }
+    }
+
+    .danger{
+        color:red;
+        font-size:1.3rem;
+    }
+
+    .final{
+        margin-top:40px;
+        padding:20px;
+        border-top:1px solid #00ff66;
+        font-size:1.2rem;
+    }
+
+    .blink{
+        animation:blink 1s infinite;
+    }
+
+    @keyframes blink{
+        50%{
+            opacity:0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>⚠ ACCESO REMOTO DETECTADO ⚠</h1>
+
+<div class="terminal" id="terminal"></div>
+
+<script>
+
+const terminal = document.getElementById("terminal");
+
+const batteryInfo = navigator.getBattery
+  ? "Detectando batería..."
+  : "Batería: acceso restringido";
+
+function addLine(text, delay){
+    setTimeout(()=>{
+        const div = document.createElement("div");
+        div.className = "line";
+        div.innerHTML = text;
+        terminal.appendChild(div);
+    }, delay);
+}
+
+addLine("Iniciando conexión segura...", 500);
+addLine("Saltando cortafuegos...", 1500);
+addLine("Accediendo al dispositivo...", 2500);
+
+addLine("✔ Navegador detectado: " + navigator.userAgent, 4000);
+addLine("✔ Idioma del sistema: " + navigator.language, 5500);
+addLine("✔ Resolución de pantalla: " + screen.width + "x" + screen.height, 7000);
+addLine("✔ Plataforma: " + navigator.platform, 8500);
+
+if (navigator.getBattery) {
+    navigator.getBattery().then(function(battery) {
+        addLine("✔ Batería restante: " + Math.floor(battery.level * 100) + "%", 10000);
+    });
+}
+
+addLine("<span class='danger'>⚠ COPIANDO CONTACTOS...</span>", 12000);
+addLine("<span class='danger'>⚠ SUBIENDO FOTOS...</span>", 14000);
+addLine("<span class='danger'>⚠ ACCESO A TIKTOK DETECTADO...</span>", 16000);
+
+addLine(`
+<div class="final">
+<b>😅 RELÁJATE.</b><br><br>
+
+No he hackeado nada.<br><br>
+
+Simplemente has abierto un QR sin comprobar:
+<ul>
+<li>Quién lo creó</li>
+<li>A dónde llevaba</li>
+<li>Qué permisos aceptabas</li>
+</ul>
+
+Esto es exactamente lo que aprovechan:
+<ul>
+<li>El phishing</li>
+<li>Los QR falsos</li>
+<li>Las webs maliciosas</li>
+<li>La ingeniería social</li>
+</ul>
+
+<b>La ciberseguridad empieza desconfiando.</b>
+</div>
+`, 19000);
+
+</script>
+
+</body>
+</html>
